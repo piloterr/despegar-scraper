@@ -8,7 +8,7 @@
 
 The **Piloterr Despegar Scraper API** lets you extract public data from Despegar as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Despegar Hotel Ad API** — Hotel detail from a Despegar accommodations detail URL.
+- **Despegar Hotel Ad API** — One Despegar hotel from its detail URL.
 - **Despegar Flight Search API** — Route fares from Despegar.
 - **Despegar Room Offers API** — Room offers for one Despegar hotel and one stay.
 - **Despegar Location Search API** — Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id.
@@ -18,9 +18,9 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Despegar Hotel Ad API](#despegar-hotel-ad-api) | `/v2/despegar/ad` | 2 | Hotel detail from a Despegar accommodations detail URL. The URL is fetched as-is. country does not rewrite it. |
+| [Despegar Hotel Ad API](#despegar-hotel-ad-api) | `/v2/despegar/ad` | 3 | One Despegar hotel from its detail URL. review_score and review_count come from the hotel record. |
 | [Despegar Flight Search API](#despegar-flight-search-api) | `/v2/despegar/flight/search` | 2 | Route fares from Despegar. query is BUE-MAD, Buenos Aires - Madrid, or a flights URL such as https |
-| [Despegar Room Offers API](#despegar-room-offers-api) | `/v2/despegar/hotel/rooms` | 2 | Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned, no_availability when the night is sold out, and error when the page or the availability call fails. room_name is the Spanish name shown on despegar.com.ar, with nothing appended. room_id is Despegar's room identifier. Each offer can include price_list, price_logged_in, and price_mercado_pago in ARS with taxes included. A price is omitted when the site does not show it. board and cancellation are separate from the room name. |
+| [Despegar Room Offers API](#despegar-room-offers-api) | `/v2/despegar/hotel/rooms` | 3 | Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned and no_availability when Despegar marks the night as sold out. If the room grid does not load, the response is HTTP 500. room_name is the Spanish name shown on despegar.com.ar, with nothing appended. room_id is Despegar's room identifier. Each offer can include price_list, price_logged_in, and price_mercado_pago in ARS with taxes included. A price is omitted when the site does not show it. board and cancellation are separate from the room name. |
 | [Despegar Location Search API](#despegar-location-search-api) | `/v2/despegar/location/search` | 1 | Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id. A results URL is reduced to the place id in the path, such as CIT_982. A detail URL that only contains a hotel number returns 400. return_page_source is not supported and returns 400. |
 | [Despegar Hotel Search API](#despegar-hotel-search-api) | `/v2/despegar/search` | 2 | Search Despegar hotels by city name or by an accommodations URL. Dates are optional. If both are omitted, the stay is 3 nights starting 21 days from today. One date without the other, or a past date, returns 400. One call is one page of up to 21 hotels. |
 
@@ -56,19 +56,19 @@ pip install requests        # Python
 
 ## Despegar Hotel Ad API
 
-Hotel detail from a Despegar accommodations detail URL. The URL is fetched as-is. country does not rewrite it.
+One Despegar hotel from its detail URL. review_score and review_count come from the hotel record.
 
-`GET | POST https://api.piloterr.com/v2/despegar/ad` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/despegar/ad` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `query` | string | ✅ | Required. Full Despegar detail URL. |
-| `language` | string | — | Optional. Default es-AR. Aliases: es, en, pt, ar. If set, it wins over the locale implied by country. The detail URL itself is not rewritten. |
-| `currency` | string | — | Optional. Three letters, for example ARS. Used only when the page does not show a currency. It does not change the URL. |
-| `country` | string | — | Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in… |
-| `return_page_source` | boolean | — | Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. |
+| `language` | string | — | Optional. Default es-AR. Aliases: es, en, pt, ar. |
+| `currency` | string | — | Optional. Three letters, for example ARS. Used only when the page does not show a currency. |
+| `country` | string | — | Optional. Two-letter site code, for example ar. A full URL in query is left unchanged. |
+| `return_page_source` | boolean | — | Optional. Default false. true returns {"result": html} instead of JSON. |
 
 ### Python example
 
@@ -81,7 +81,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/despegar/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.despegar.com.ar/accommodations/detail/242503/2026-12-15/2026-12-18/2",
+        "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2",
     },
     timeout=120,
 )
@@ -95,56 +95,16 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 
 ```typescript
 type DespegarHotelAd = {
-  id?: string;
   url?: string;
   name?: string;
-  rooms?: {
-    id?: string;
-    name?: string;
-    capacity?: number;
-    price_per_night?: number;
-    free_cancellation?: boolean;
-    breakfast_included?: boolean;
-    cancellation_deadline?: unknown;
-  }[];
-  stars?: number;
-  photos?: string[];
-  rating?: number;
-  address?: {
-    city?: string;
-    full?: string;
-    country?: string;
-    neighborhood?: string;
-  };
-  pricing?: {
-    taxes?: number;
-    currency?: string;
-    total_price?: number;
-    price_per_night?: number;
-    free_cancellation?: boolean;
-    breakfast_included?: boolean;
-  };
-  category?: string;
-  location?: {
-    lat?: number;
-    lng?: number;
-  };
-  policies?: {
-    parking?: string;
-    pets_allowed?: boolean;
-    smoking_allowed?: boolean;
-  };
-  amenities?: string[];
-  thumbnail?: string;
-  description?: string;
-  rating_label?: string;
-  check_in_time?: string;
-  reviews_count?: number;
-  check_out_time?: string;
+  address?: string;
+  hotel_id?: string;
+  review_count?: number;
+  review_score?: number;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.despegar.com.ar/accommodations/detail/242503/2026-12-15/2026-12-18/2",
+  "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/despegar/ad?${params}`, {
@@ -165,7 +125,7 @@ POST https://api.piloterr.com/v2/despegar/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.despegar.com.ar/accommodations/detail/242503/2026-12-15/2026-12-18/2"}
+{"query": "https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2"}
 ```
 </details>
 
@@ -175,60 +135,12 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "hotel-bsas-22741",
-  "url": "https://www.despegar.com/hoteles/argentina/buenos-aires/alvear-palace-hotel/hotel/22741",
-  "name": "Alvear Palace Hotel",
-  "rooms": [
-    {
-      "id": "rm-deluxe-classic",
-      "name": "Habitación Deluxe Clásica",
-      "capacity": 2,
-      "price_per_night": 184200,
-      "free_cancellation": false,
-      "breakfast_included": true,
-      "cancellation_deadline": null
-    }
-  ],
-  "stars": 5,
-  "photos": [
-    "https://photos.despegar.com/hotels/22741/1.jpg",
-    "https://photos.despegar.com/hotels/22741/2.jpg"
-  ],
-  "rating": 9.3,
-  "address": {
-    "city": "Buenos Aires",
-    "full": "Av. Alvear 1891, Recoleta, Buenos Aires, Argentina",
-    "country": "Argentina",
-    "neighborhood": "Recoleta"
-  },
-  "pricing": {
-    "taxes": 110520,
-    "currency": "ARS",
-    "total_price": 921000,
-    "price_per_night": 184200,
-    "free_cancellation": false,
-    "breakfast_included": true
-  },
-  "category": "Lujo",
-  "location": {
-    "lat": -34.5874,
-    "lng": -58.3932
-  },
-  "policies": {
-    "parking": "De pago",
-    "pets_allowed": false,
-    "smoking_allowed": false
-  },
-  "amenities": [
-    "Wi-Fi gratis",
-    "Restaurante"
-  ],
-  "thumbnail": "https://photos.despegar.com/hotels/22741/main.jpg",
-  "description": "El Alvear Palace Hotel es el hotel de lujo más emblemático de Buenos Aires, ubicado en el corazón del barrio de Recoleta. Desde 1932, ofr…",
-  "rating_label": "Excelente",
-  "check_in_time": "15:00",
-  "reviews_count": 1874,
-  "check_out_time": "12:00"
+  "url": "https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2",
+  "name": "Ferrol Apart Hotel",
+  "address": "Funes, Argentina A 752 m del centro",
+  "hotel_id": "4677991",
+  "review_count": 58,
+  "review_score": 9.2
 }
 ```
 
@@ -236,31 +148,12 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
 | `url` | string |  |
 | `name` | string |  |
-| `rooms[]` | object[] |  |
-| `rooms[].id` | string |  |
-| `rooms[].name` | string |  |
-| `rooms[].capacity` | integer |  |
-| `rooms[].price_per_night` | integer |  |
-| `rooms[].free_cancellation` | boolean |  |
-| `rooms[].breakfast_included` | boolean |  |
-| `rooms[].cancellation_deadline` | object |  |
-| `stars` | integer |  |
-| `photos` | string[] |  |
-| `rating` | number |  |
-| `address` | object |  |
-| `address.city` | string |  |
-| `address.full` | string |  |
-| `address.country` | string |  |
-| `address.neighborhood` | string |  |
-| `pricing` | object |  |
-| `pricing.taxes` | integer |  |
-| `pricing.currency` | string |  |
-| `pricing.total_price` | integer |  |
-| `pricing.price_per_night` | integer |  |
-| `pricing.free_cancellation` | boolean |  |
+| `address` | string |  |
+| `hotel_id` | string |  |
+| `review_count` | integer |  |
+| `review_score` | number |  |
 
 ## Despegar Flight Search API
 
@@ -395,9 +288,9 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Despegar Room Offers API
 
-Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned, no_availability when the night is sold out, and error when the page or the availability call fails. room_name is the Spanish name shown on despegar.com.ar, with nothing appended. room_id is Despegar's room identifier. Each offer can include price_list, price_logged_in, and price_mercado_pago in ARS with taxes included. A price is omitted when the site does not show it. board and cancellation are separate from the room name.
+Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned and no_availability when Despegar marks the night as sold out. If the room grid does not load, the response is HTTP 500. room_name is the Spanish name shown on despegar.com.ar, with nothing appended. room_id is Despegar's room identifier. Each offer can include price_list, price_logged_in, and price_mercado_pago in ARS with taxes included. A price is omitted when the site does not show it. board and cancellation are separate from the room name.
 
-`GET | POST https://api.piloterr.com/v2/despegar/hotel/rooms` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/despegar/hotel/rooms` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -817,11 +710,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/despegar/ad` **2**, `/v2/despegar/flight/search` **2**, `/v2/despegar/hotel/rooms` **2**, `/v2/despegar/location/search` **1**, `/v2/despegar/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/despegar/ad` **3**, `/v2/despegar/flight/search` **2**, `/v2/despegar/hotel/rooms` **3**, `/v2/despegar/location/search` **1**, `/v2/despegar/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Despegar API return?
 
-Each endpoint returns structured JSON: **Despegar Hotel Ad** — `id`, `url`, `name`, `rooms[]`, `rooms[].id`, `rooms[].name`; **Despegar Flight Search** — `results[]`, `results[].url`, `results[].price`, `results[].route`, `results[].airline`, `results[].currency`; **Despegar Room Offers** — `body`, `body.rooms[]`, `body.status`, `body.check_in`, `body.currency`, `body.hotel_id`; **Despegar Location Search** — `results[]`, `results[].iata`, `results[].label`, `results[].country`, `results[].dest_id`, `results[].latitude`.
+Each endpoint returns structured JSON: **Despegar Hotel Ad** — `url`, `name`, `address`, `hotel_id`, `review_count`, `review_score`; **Despegar Flight Search** — `results[]`, `results[].url`, `results[].price`, `results[].route`, `results[].airline`, `results[].currency`; **Despegar Room Offers** — `body`, `body.rooms[]`, `body.status`, `body.check_in`, `body.currency`, `body.hotel_id`; **Despegar Location Search** — `results[]`, `results[].iata`, `results[].label`, `results[].country`, `results[].dest_id`, `results[].latitude`.
 
 ### How do I paginate Despegar results?
 
@@ -860,9 +753,9 @@ Use Piloterr from your own language with a typed client:
 - [Jobs Scraper API](https://github.com/piloterr/jobs-scraper)
 - [About You Scraper API](https://github.com/piloterr/aboutyou-scraper)
 - [Action Scraper API](https://github.com/piloterr/action-scraper)
+- [Adidas Scraper API](https://github.com/piloterr/adidas-scraper)
+- [Aeromotors Scraper API](https://github.com/piloterr/aeromotors-scraper)
 - [Aldi Scraper API](https://github.com/piloterr/aldi-scraper)
-- [Alibaba Scraper API](https://github.com/piloterr/alibaba-scraper)
-- [AliExpress Scraper API](https://github.com/piloterr/aliexpress-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support

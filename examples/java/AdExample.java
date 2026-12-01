@@ -14,7 +14,7 @@ public class AdExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.despegar.com.ar/accommodations/detail/242503/2026-12-15/2026-12-18/2");
+        String query = "query=" + enc("https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/despegar/ad?" + query))
