@@ -280,11 +280,11 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].currency` | string |  |
 | `results[].price_display` | string |  |
 | `pagination` | object |  |
-| `pagination.next` | object |  |
+| `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
-| `pagination.total_pages` | object |  |
-| `pagination.total_results` | object |  |
+| `pagination.total_pages` | null |  |
+| `pagination.total_results` | null |  |
 
 ## Despegar Room Offers API
 
