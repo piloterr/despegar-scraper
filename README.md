@@ -18,11 +18,11 @@ Use it for price tracking, review and reputation monitoring, local market resear
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Despegar Hotel Ad API](#despegar-hotel-ad-api) | `/v2/despegar/ad` | 3 | One Despegar hotel from its detail URL. review_score and review_count come from the hotel record. |
-| [Despegar Flight Search API](#despegar-flight-search-api) | `/v2/despegar/flight/search` | 2 | Route fares from Despegar. query is BUE-MAD, Buenos Aires - Madrid, or a flights URL such as https |
-| [Despegar Room Offers API](#despegar-room-offers-api) | `/v2/despegar/hotel/rooms` | 3 | Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned and no_availability when Despegar marks the night as sold out. If the room grid does not load, the response is HTTP 500. room_name is the Spanish name shown on despegar.com.ar, with nothing appended. room_id is Despegar's room identifier. Each offer includes price, the public amount, and can include price_list, price_logged_in, and price_mercado_pago in ARS with taxes included. A price is omitted when the site does not show it. board and cancellation are separate from the room name. |
-| [Despegar Location Search API](#despegar-location-search-api) | `/v2/despegar/location/search` | 1 | Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id. A results URL is reduced to the place id in the path, such as CIT_982. A detail URL that only contains a hotel number returns 400. return_page_source is not supported and returns 400. |
-| [Despegar Hotel Search API](#despegar-hotel-search-api) | `/v2/despegar/search` | 2 | Search Despegar hotels by city name or by an accommodations URL. Dates are optional. If both are omitted, the stay is 3 nights starting 21 days from today. One date without the other, or a past date, returns 400. One call is one page of up to 21 hotels. |
+| [Despegar Hotel Ad API](#despegar-hotel-ad-api) | `/v2/despegar/ad` | 300 | One Despegar hotel from its detail URL. review_score and review_count come from the hotel record. |
+| [Despegar Flight Search API](#despegar-flight-search-api) | `/v2/despegar/flight/search` | 200 | Route fares from Despegar. query is BUE-MAD, Buenos Aires - Madrid, or a flights URL such as https |
+| [Despegar Room Offers API](#despegar-room-offers-api) | `/v2/despegar/hotel/rooms` | 300 | Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned and no_availability when Despegar marks the night as sold out. If the room grid does not load, the response is HTTP 500. room_name is the Spanish name shown on despegar.com.ar, with nothing appended. room_id is Despegar's room identifier. Each offer includes price, the public amount, and can include price_list, price_logged_in, and price_mercado_pago in ARS with taxes included. A price is omitted when the site does not show it. board and cancellation are separate from the room name. |
+| [Despegar Location Search API](#despegar-location-search-api) | `/v2/despegar/location/search` | 100 | Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id. A results URL is reduced to the place id in the path, such as CIT_982. A detail URL that only contains a hotel number returns 400. return_page_source is not supported and returns 400. |
+| [Despegar Hotel Search API](#despegar-hotel-search-api) | `/v2/despegar/search` | 200 | Search Despegar hotels by city name or by an accommodations URL. Dates are optional. If both are omitted, the stay is 3 nights starting 21 days from today. One date without the other, or a past date, returns 400. One call is one page of up to 21 hotels. |
 
 ## Table of contents
 
@@ -58,7 +58,7 @@ pip install requests        # Python
 
 One Despegar hotel from its detail URL. review_score and review_count come from the hotel record.
 
-`GET | POST https://api.piloterr.com/v2/despegar/ad` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/despegar/ad` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -159,7 +159,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Route fares from Despegar. query is BUE-MAD, Buenos Aires - Madrid, or a flights URL such as https://www.despegar.com.ar/vuelos/bue/mad/. Dates are checked but do not change the route page. A URL in query is fetched as-is.
 
-`GET | POST https://api.piloterr.com/v2/despegar/flight/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/despegar/flight/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -290,7 +290,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned and no_availability when Despegar marks the night as sold out. If the room grid does not load, the response is HTTP 500. room_name is the Spanish name shown on despegar.com.ar, with nothing appended. room_id is Despegar's room identifier. Each offer includes price, the public amount, and can include price_list, price_logged_in, and price_mercado_pago in ARS with taxes included. A price is omitted when the site does not show it. board and cancellation are separate from the room name.
 
-`GET | POST https://api.piloterr.com/v2/despegar/hotel/rooms` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/despegar/hotel/rooms` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -414,7 +414,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id. A results URL is reduced to the place id in the path, such as CIT_982. A detail URL that only contains a hotel number returns 400. return_page_source is not supported and returns 400.
 
-`GET | POST https://api.piloterr.com/v2/despegar/location/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/despegar/location/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -523,7 +523,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Despegar hotels by city name or by an accommodations URL. Dates are optional. If both are omitted, the stay is 3 nights starting 21 days from today. One date without the other, or a past date, returns 400. One call is one page of up to 21 hotels.
 
-`GET | POST https://api.piloterr.com/v2/despegar/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/despegar/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -710,7 +710,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/despegar/ad` **3**, `/v2/despegar/flight/search` **2**, `/v2/despegar/hotel/rooms` **3**, `/v2/despegar/location/search` **1**, `/v2/despegar/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/despegar/ad` **300**, `/v2/despegar/flight/search` **200**, `/v2/despegar/hotel/rooms` **300**, `/v2/despegar/location/search` **100**, `/v2/despegar/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Despegar API return?
 
