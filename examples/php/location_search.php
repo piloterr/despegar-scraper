@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php location_search.php
 
 $params = http_build_query([
-    'query' => 'Buenos Aires',
+    'query' => 'Bariloche',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/despegar/location/search?' . $params);

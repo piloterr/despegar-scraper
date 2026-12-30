@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2")
+	params.Set("query", "https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-18/2")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/despegar/ad?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

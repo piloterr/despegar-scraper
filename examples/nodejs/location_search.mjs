@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node location_search.mjs
 
 const params = new URLSearchParams({
-  "query": "Buenos Aires",
+  "query": "Bariloche",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/despegar/location/search?${params}`, {

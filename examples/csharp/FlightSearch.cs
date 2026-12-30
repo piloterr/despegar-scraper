@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("BUE-MAD");
+    "query=" + Uri.EscapeDataString("BUE-SCL");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/despegar/flight/search?" + query);
 var body = await response.Content.ReadAsStringAsync();

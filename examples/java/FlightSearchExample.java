@@ -14,7 +14,7 @@ public class FlightSearchExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("BUE-MAD");
+        String query = "query=" + enc("BUE-SCL");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/despegar/flight/search?" + query))

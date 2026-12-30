@@ -14,7 +14,7 @@ public class HotelRoomsExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.despegar.com.ar/accommodations/detail/1612020/2026-12-15/2026-12-16/2");
+        String query = "query=" + enc("https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-16/2");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/despegar/hotel/rooms?" + query))

@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php flight_search.php
 
 $params = http_build_query([
-    'query' => 'BUE-MAD',
+    'query' => 'BUE-SCL',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/despegar/flight/search?' . $params);

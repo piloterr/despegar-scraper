@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node ad.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2",
+  "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-18/2",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/despegar/ad?${params}`, {

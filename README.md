@@ -1,28 +1,28 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Despegar Scraper API by Piloterr – scrape Despegar data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=despegar-scraper"><img src="images/banner.png" alt="Despegar Scraper API by Piloterr – scrape Despegar data as JSON" width="100%"></a>
 </p>
 
 # Despegar Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=despegar-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Despegar Scraper API** lets you extract public data from Despegar as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Despegar Hotel Ad API** — One Despegar hotel from its detail URL.
-- **Despegar Flight Search API** — Route fares from Despegar.
-- **Despegar Room Offers API** — Room offers for one Despegar hotel and one stay.
-- **Despegar Location Search API** — Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id.
-- **Despegar Hotel Search API** — Search Despegar hotels by city name or by an accommodations URL.
+- **Despegar Hotel Ad API** — Read one Despegar hotel page: name, address, description, guest rating, review count, facilities, photos and the displayed price, from a hotel detail URL.
+- **Despegar Flight Search API** — Fares published on a Despegar flight route page: airline, price and currency, dates and stops of every card, from two IATA codes, city names or a URL.
+- **Despegar Room Offers API** — Room offers for one Despegar hotel and one stay, from a detail URL or a hotel id with dates: room names, ids, prices, board and cancellation.
+- **Despegar Location Search API** — Resolve a place name or a Despegar results URL into destination ids: city, airport, hotel or point of interest, with label, IATA code and coordinates.
+- **Despegar Hotel Search API** — Search Despegar hotels by city name or results URL: one page of up to 21 hotels with name, stars, rating, photo and price, for the stay you choose.
 
 Use it for price tracking, review and reputation monitoring, local market research or logistics tracking.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Despegar Hotel Ad API](#despegar-hotel-ad-api) | `/v2/despegar/ad` | 300 | One Despegar hotel from its detail URL. review_score and review_count come from the hotel record. |
-| [Despegar Flight Search API](#despegar-flight-search-api) | `/v2/despegar/flight/search` | 200 | Route fares from Despegar. query is BUE-MAD, Buenos Aires - Madrid, or a flights URL such as https |
-| [Despegar Room Offers API](#despegar-room-offers-api) | `/v2/despegar/hotel/rooms` | 300 | Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned and no_availability when Despegar marks the night as sold out. If the room grid does not load, the response is HTTP 500. room_name is the Spanish name shown on despegar.com.ar, with nothing appended. room_id is Despegar's room identifier. Each offer includes price, the public amount, and can include price_list, price_logged_in, and price_mercado_pago in ARS with taxes included. A price is omitted when the site does not show it. board and cancellation are separate from the room name. |
-| [Despegar Location Search API](#despegar-location-search-api) | `/v2/despegar/location/search` | 100 | Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id. A results URL is reduced to the place id in the path, such as CIT_982. A detail URL that only contains a hotel number returns 400. return_page_source is not supported and returns 400. |
-| [Despegar Hotel Search API](#despegar-hotel-search-api) | `/v2/despegar/search` | 200 | Search Despegar hotels by city name or by an accommodations URL. Dates are optional. If both are omitted, the stay is 3 nights starting 21 days from today. One date without the other, or a past date, returns 400. One call is one page of up to 21 hotels. |
+| [Despegar Hotel Ad API](#despegar-hotel-ad-api) | `/v2/despegar/ad` | 300 | Read one Despegar hotel page |
+| [Despegar Flight Search API](#despegar-flight-search-api) | `/v2/despegar/flight/search` | 200 | Fares published on a Despegar flight route page |
+| [Despegar Room Offers API](#despegar-room-offers-api) | `/v2/despegar/hotel/rooms` | 300 | Room offers for one Despegar hotel and one stay, from a detail URL or a hotel id with dates |
+| [Despegar Location Search API](#despegar-location-search-api) | `/v2/despegar/location/search` | 100 | Resolve a place name or a Despegar results URL into destination ids |
+| [Despegar Hotel Search API](#despegar-hotel-search-api) | `/v2/despegar/search` | 200 | Search Despegar hotels by city name or results URL |
 
 ## Table of contents
 
@@ -42,7 +42,7 @@ Use it for price tracking, review and reputation monitoring, local market resear
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=despegar-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -56,7 +56,7 @@ pip install requests        # Python
 
 ## Despegar Hotel Ad API
 
-One Despegar hotel from its detail URL. review_score and review_count come from the hotel record.
+Read one Despegar hotel page: name, address, description, guest rating, review count, facilities, photos and the displayed price, from a hotel detail URL.
 
 `GET | POST https://api.piloterr.com/v2/despegar/ad` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -64,11 +64,11 @@ One Despegar hotel from its detail URL. review_score and review_count come from 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. Full Despegar detail URL. |
-| `language` | string | — | Optional. Default es-AR. Aliases: es, en, pt, ar. |
-| `currency` | string | — | Optional. Three letters, for example ARS. Used only when the page does not show a currency. |
-| `country` | string | — | Optional. Two-letter site code, for example ar. A full URL in query is left unchanged. |
-| `return_page_source` | boolean | — | Optional. Default false. true returns {"result": html} instead of JSON. |
+| `query` | string | ✅ | Full URL of a hotel page on a Despegar or Decolar site. It must contain the /accommodations/detail/ path, with the hotel id, the check-in date, the check-out date and the guest count. The url values returned by Despegar … |
+| `language` | string | — | Locale such as es-AR, es-MX, pt-BR or en-US; the two-letter aliases es, en, pt and ar are accepted, and an unknown value returns 400. The value is checked but does not change the answer: the hotel page is served in the l… |
+| `currency` | string | — | Three-letter code used as the currency label when the page shows a price with a bare $ and no code. It never converts a price. |
+| `country` | string | — | Two-letter Despegar market code, for example ar or br. An unknown code returns 400. The URL passed in query is used unchanged, so this parameter does not change the answer either. |
+| `return_page_source` | boolean | — | true returns the raw HTML of the hotel page as {"result": html} instead of the parsed JSON. The default is false. |
 
 ### Python example
 
@@ -81,7 +81,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/despegar/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2",
+        "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-18/2",
     },
     timeout=120,
 )
@@ -101,10 +101,15 @@ type DespegarHotelAd = {
   hotel_id?: string;
   review_count?: number;
   review_score?: number;
+  description?: string;
+  facilities?: string[];
+  images?: string[];
+  price?: number;
+  currency?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2",
+  "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-18/2",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/despegar/ad?${params}`, {
@@ -125,7 +130,7 @@ POST https://api.piloterr.com/v2/despegar/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2"}
+{"query": "https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-18/2"}
 ```
 </details>
 
@@ -148,16 +153,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `name` | string |  |
-| `address` | string |  |
-| `hotel_id` | string |  |
-| `review_count` | integer |  |
-| `review_score` | number |  |
+| `url` | string | Detail URL of the hotel page that was read, without its fragment. |
+| `name` | string | Name of the hotel, as shown in the heading of its page. |
+| `address` | string | Location line of the hotel, with its distance from the centre when the page shows one. |
+| `hotel_id` | string | Numeric Despegar id of the hotel, taken from the URL. |
+| `review_count` | integer | Number of guest reviews of the hotel. |
+| `review_score` | number | Guest rating of the hotel on a scale of 0 to 10. |
+| `description` | string | Description text published on the hotel page. |
+| `facilities` | string[] | Amenity labels shown on the page, in page order, at most 30 entries. |
+| `images` | string[] | URLs of the hotel photos from the page gallery, at most 12 entries. |
+| `price` | number | Lowest amount shown in the price box of the page for the stay named in the URL. |
+| `currency` | string | Currency code of that price, for example ARS. |
 
 ## Despegar Flight Search API
 
-Route fares from Despegar. query is BUE-MAD, Buenos Aires - Madrid, or a flights URL such as https://www.despegar.com.ar/vuelos/bue/mad/. Dates are checked but do not change the route page. A URL in query is fetched as-is.
+Fares published on a Despegar flight route page: airline, price and currency, dates and stops of every card, from two IATA codes, city names or a URL.
 
 `GET | POST https://api.piloterr.com/v2/despegar/flight/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -165,14 +175,14 @@ Route fares from Despegar. query is BUE-MAD, Buenos Aires - Madrid, or a flights
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | IATA pair, city pair, or a Despegar flights URL. The value sent is the code or the page URL. |
-| `depart` | string | — | Optional. YYYY-MM-DD, today or later. Checked only. The fares still come from the route page. A past date returns 400. |
-| `return_date` | string | — | Optional. Send it only together with depart. It must be after depart. It does not switch the page to a dated shop search. |
-| `adults` | number | — | Optional. Must be at least 1. The route page does not filter by passenger count. |
-| `language` | string | — | Optional. Default es-AR. Aliases: es, en, pt, ar. |
-| `currency` | string | — | Optional. Three letters. Used when a fare card does not show a currency. Fallback USD. |
-| `country` | string | — | Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in… |
-| `return_page_source` | boolean | — | Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. |
+| `query` | string | ✅ | The route. Two IATA codes joined by a dash, two city names joined by a dash, or the URL of a Despegar flights page. City names are resolved to IATA codes on the selected site; a URL is fetched as it is. |
+| `depart` | string | — | Departure date, written YYYY-MM-DD, today or later. It is checked and then left aside: the fares still come from the route page as published, not from a dated search. |
+| `return_date` | string | — | Return date, written YYYY-MM-DD, after depart. Send it only together with depart; it is checked the same way and not applied either. |
+| `adults` | number | — | Number of adults, 1 or more. The default is 1. It is checked as well; the route page does not filter by passenger count. |
+| `language` | string | — | Locale used to resolve city names, such as es-AR, es-MX, pt-BR or en-US; the aliases es, en, pt and ar are accepted, and an unknown value returns 400. It does not change a page given as a URL. |
+| `currency` | string | — | Three-letter code used as the currency label when a fare card shows a price with a bare $ and no code. Without it, the currency of the selected site is used. It never converts a price. |
+| `country` | string | — | Two-letter market code that selects the Despegar site the route page is read from: ar despegar.com.ar, br decolar.com, cl despegar.cl, co despegar.com.co, mx despegar.com.mx, pe despegar.com.pe, uy despegar.com.uy, us de… |
+| `return_page_source` | boolean | — | true returns the raw HTML of the rendered route page as {"result": html} instead of the JSON. The default is false. |
 
 ### Python example
 
@@ -185,7 +195,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/despegar/flight/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "BUE-MAD",
+        "query": "BUE-SCL",
     },
     timeout=120,
 )
@@ -202,7 +212,6 @@ type DespegarFlightSearch = {
   results?: {
     url?: string;
     price?: number;
-    route?: string;
     airline?: string;
     currency?: string;
     price_display?: string;
@@ -217,7 +226,7 @@ type DespegarFlightSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "BUE-MAD",
+  "query": "BUE-SCL",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/despegar/flight/search?${params}`, {
@@ -238,7 +247,7 @@ POST https://api.piloterr.com/v2/despegar/flight/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "BUE-MAD"}
+{"query": "BUE-SCL"}
 ```
 </details>
 
@@ -252,7 +261,6 @@ Example response from the API reference, abridged — real values depend on the 
     {
       "url": "https://www.despegar.com.ar/shop/flights/results/roundtrip/BUE/MAD/",
       "price": 893,
-      "route": "AEP - MAD",
       "airline": "Avianca",
       "currency": "USD",
       "price_display": "US$ 893"
@@ -272,14 +280,13 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Fare cards of the route page. Each card has airline, price, price_display, currency, origin, destination, depart_at, return_at, stops and url; a field the page  |
 | `results[].url` | string |  |
 | `results[].price` | integer |  |
-| `results[].route` | string |  |
 | `results[].airline` | string |  |
 | `results[].currency` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | Paging of the listing: page, per_page, total_results and total_pages (both stay null) and next, the URL of a next page or null when the page carries fewer than  |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -288,7 +295,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Despegar Room Offers API
 
-Room offers for one Despegar hotel and one stay. query is the accommodations detail URL, or the numeric hotel id together with check_in, check_out, and adults. status is ok when rooms are returned and no_availability when Despegar marks the night as sold out. If the room grid does not load, the response is HTTP 500. room_name is the Spanish name shown on despegar.com.ar, with nothing appended. room_id is Despegar's room identifier. Each offer includes price, the public amount, and can include price_list, price_logged_in, and price_mercado_pago in ARS with taxes included. A price is omitted when the site does not show it. board and cancellation are separate from the room name.
+Room offers for one Despegar hotel and one stay, from a detail URL or a hotel id with dates: room names, ids, prices, board and cancellation.
 
 `GET | POST https://api.piloterr.com/v2/despegar/hotel/rooms` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -296,11 +303,11 @@ Room offers for one Despegar hotel and one stay. query is the accommodations det
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. Despegar detail URL, or the numeric hotel id. The value sent is the URL or the id, not an API URL. |
-| `check_in` | string | — | Required when query is a hotel id. YYYY-MM-DD, today or later. Send it with check_out. |
-| `check_out` | string | — | Required when query is a hotel id. YYYY-MM-DD, after check_in. |
-| `adults` | number | — | Optional. Default 2. Used when query is a hotel id. The detail URL already contains the occupancy. |
-| `country` | string | — | Optional. Two-letter site code, for example ar. It does not change the proxy and does not rewrite a detail URL. When query is only a hotel id, ar uses despegar.com.ar and mx uses despegar.com.mx. Any other code returns 4… |
+| `query` | string | ✅ | The accommodations detail URL of the hotel, carrying the hotel id, the check-in date, the check-out date and the guest count; or the numeric hotel id alone, used with check_in, check_out and adults. |
+| `check_in` | string | — | First night of the stay, written YYYY-MM-DD, today or later. Required when query is a hotel id; with a detail URL, the URL carries the stay and this is ignored. |
+| `check_out` | string | — | Departure day of the stay, the morning the guest leaves, written YYYY-MM-DD, after check_in: one night is a check_out the day after check_in. Required when query is a hotel id. |
+| `adults` | number | — | Number of adults, 1 or more. The default is 2. Used when query is a hotel id; a detail URL already carries its guest count. |
+| `country` | string | — | Two-letter Despegar market code that selects the site a hotel id is asked on: ar despegar.com.ar, br decolar.com, cl despegar.cl, co despegar.com.co, mx despegar.com.mx, pe despegar.com.pe, uy despegar.com.uy, us despega… |
 
 ### Python example
 
@@ -313,7 +320,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/despegar/hotel/rooms",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.despegar.com.ar/accommodations/detail/1612020/2026-12-15/2026-12-16/2",
+        "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-16/2",
     },
     timeout=120,
 )
@@ -327,24 +334,28 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 
 ```typescript
 type DespegarRoomOffers = {
-  body?: {
-    rooms?: {
-      offers?: Record<string, unknown>[];
-      room_id?: string;
-      room_name?: string;
+  rooms?: {
+    offers?: {
+      board?: string;
+      price?: number;
+      currency?: string;
+      price_list?: number;
+      refundable?: boolean;
+      cancellation?: string;
+      price_logged_in?: number;
     }[];
-    status?: string;
-    check_in?: string;
-    currency?: string;
-    hotel_id?: string;
-    check_out?: string;
-  };
-  name?: string;
-  status?: number;
+    room_id?: string;
+    room_name?: string;
+  }[];
+  status?: string;
+  check_in?: string;
+  currency?: string;
+  hotel_id?: string;
+  check_out?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.despegar.com.ar/accommodations/detail/1612020/2026-12-15/2026-12-16/2",
+  "query": "https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-16/2",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/despegar/hotel/rooms?${params}`, {
@@ -365,7 +376,7 @@ POST https://api.piloterr.com/v2/despegar/hotel/rooms
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.despegar.com.ar/accommodations/detail/1612020/2026-12-15/2026-12-16/2"}
+{"query": "https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-16/2"}
 ```
 </details>
 
@@ -375,24 +386,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "body": {
-    "rooms": [
-      {
-        "offers": [
-          {}
-        ],
-        "room_id": "38055",
-        "room_name": "Habitación Doble Estándar"
-      }
-    ],
-    "status": "ok",
-    "check_in": "2026-12-25",
-    "currency": "ARS",
-    "hotel_id": "378632",
-    "check_out": "2026-12-26"
-  },
-  "name": "Available",
-  "status": 200
+  "rooms": [
+    {
+      "offers": [
+        {}
+      ],
+      "room_id": "38055",
+      "room_name": "Habitación Doble Estándar"
+    }
+  ],
+  "status": "ok",
+  "check_in": "2026-12-25",
+  "currency": "ARS",
+  "hotel_id": "378632",
+  "check_out": "2026-12-26"
 }
 ```
 
@@ -400,19 +407,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `body` | object |  |
-| `body.rooms[]` | object[] |  |
-| `body.status` | string |  |
-| `body.check_in` | string |  |
-| `body.currency` | string |  |
-| `body.hotel_id` | string |  |
-| `body.check_out` | string |  |
-| `name` | string |  |
-| `status` | integer |  |
+| `rooms[]` | object[] | Rooms of the grid that carry at least one offer, empty when the stay is sold out. Each room has room_name, room_id and offers; each offer has price, price_list, |
+| `rooms[].offers[]` | object[] |  |
+| `rooms[].room_id` | string |  |
+| `rooms[].room_name` | string |  |
+| `status` | string | ok when the grid offers rooms, no_availability when Despegar marks the stay as sold out. |
+| `check_in` | string | First night of the stay, written YYYY-MM-DD. |
+| `currency` | string | Currency of the offer amounts, ARS by default. |
+| `hotel_id` | string | Numeric Despegar id of the hotel the room grid belongs to. |
+| `check_out` | string | Departure day of the stay, written YYYY-MM-DD: the morning the guest leaves, the day after the last night. |
 
 ## Despegar Location Search API
 
-Resolve a city, airport or hotel name, or a Despegar results URL, to a destination id. A results URL is reduced to the place id in the path, such as CIT_982. A detail URL that only contains a hotel number returns 400. return_page_source is not supported and returns 400.
+Resolve a place name or a Despegar results URL into destination ids: city, airport, hotel or point of interest, with label, IATA code and coordinates.
 
 `GET | POST https://api.piloterr.com/v2/despegar/location/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -420,9 +427,9 @@ Resolve a city, airport or hotel name, or a Despegar results URL, to a destinati
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. Place name, or a Despegar results URL. The value sent is the name or the page URL, not an API URL. A results URL is reduced to the place id in the path. A detail URL with only a hotel number returns 400. |
-| `language` | string | — | Optional. Default es-AR. Aliases: es, en, pt, ar. Unknown code returns 400. |
-| `country` | string | — | Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in… |
+| `query` | string | ✅ | Place name, or the URL of a Despegar results page. A name is sent to the suggestion service of the selected site; a URL is reduced to the place id of its path, such as CIT_982, and resolved again. A detail URL whose path… |
+| `language` | string | — | Locale of the suggestion request, such as es-AR, es-MX, pt-BR or en-US; the aliases es, en, pt and ar are accepted, and an unknown value returns 400. The default is es-AR, or the locale of the selected market. The labels… |
+| `country` | string | — | Two-letter market code that selects the Despegar site the name is resolved on: ar despegar.com.ar, br decolar.com, cl despegar.cl, co despegar.com.co, mx despegar.com.mx, pe despegar.com.pe, uy despegar.com.uy, us despeg… |
 
 ### Python example
 
@@ -435,7 +442,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/despegar/location/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "Buenos Aires",
+        "query": "Bariloche",
     },
     timeout=120,
 )
@@ -461,7 +468,7 @@ type DespegarLocationSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "Buenos Aires",
+  "query": "Bariloche",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/despegar/location/search?${params}`, {
@@ -482,7 +489,7 @@ POST https://api.piloterr.com/v2/despegar/location/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "Buenos Aires"}
+{"query": "Bariloche"}
 ```
 </details>
 
@@ -510,7 +517,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Places matching the query, up to 10, ordered by type: cities, airports, hotels, points of interest, then the rest. Each entry has dest_id, dest_type and label,  |
 | `results[].iata` | string |  |
 | `results[].label` | string |  |
 | `results[].country` | string |  |
@@ -521,7 +528,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Despegar Hotel Search API
 
-Search Despegar hotels by city name or by an accommodations URL. Dates are optional. If both are omitted, the stay is 3 nights starting 21 days from today. One date without the other, or a past date, returns 400. One call is one page of up to 21 hotels.
+Search Despegar hotels by city name or results URL: one page of up to 21 hotels with name, stars, rating, photo and price, for the stay you choose.
 
 `GET | POST https://api.piloterr.com/v2/despegar/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -529,20 +536,20 @@ Search Despegar hotels by city name or by an accommodations URL. Dates are optio
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. City name, or a Despegar accommodations URL. The value sent is the city or the page URL, not an API URL. |
-| `check_in` | string | — | Optional. YYYY-MM-DD, today or later. Send it only together with check_out. |
-| `check_out` | string | — | Optional. Must be after check_in when both are set. |
-| `adults` | number | — | Optional. Default 2. Must be at least 1. |
-| `children` | number | — | Optional. Default 0. |
-| `children_ages` | string | — | Optional. Comma-separated ages, one per child. If children is set and this is empty, each child is 8. |
-| `stars` | string | — | Optional. Keep hotels whose star count is exactly this value: 1, 2, 3, 4 or 5. Empty keeps every hotel on the page. |
-| `currency` | string | — | Optional. Three letters, for example ARS. Used only when the card does not show a currency. It is not added to the URL. Prices on despegar.com.ar are usually ARS. |
-| `sort_by` | string | — | Optional. price, review_score, or rating. Empty keeps the page order. Other values are ignored. |
-| `max_results` | number | — | Optional. Keep only the first N hotels of this page. Empty returns the full page, up to 21. There is no default of 20. |
-| `page` | number | — | Optional. Page number. Despegar returns up to 21 hotels per page. Default 1. |
-| `language` | string | — | Optional. Default es-AR. Aliases: es, en, pt, ar. Unknown code returns 400. If set, it wins over the locale implied by country. |
-| `country` | string | — | Optional. Two-letter site code. The value sent is the code, for example ar. It does not change the proxy. It selects the site and sends the x-locale header. If language is set, language wins for the locale. A full URL in… |
-| `return_page_source` | boolean | — | Optional. Default false. true returns {"result": html} instead of JSON. A Chrome, Brave, or Internet Explorer proxy error is still HTTP 500, and that error page is not returned. |
+| `query` | string | ✅ | City name, or the full URL of a Despegar accommodations results page. A name is resolved to a place on the selected site; a URL is used as it is, with its own dates, guests and page. |
+| `check_in` | string | — | First night of the stay, written YYYY-MM-DD, today or later. Send it only together with check_out. Without any date, the stay is three nights starting 21 days from today. |
+| `check_out` | string | — | Departure day of the stay, the morning the guest leaves, written YYYY-MM-DD, after check_in: one night is a check_out the day after check_in. Send it only together with check_in. |
+| `adults` | number | — | Number of adults travelling, 1 or more. The default is 2. A value that is not a whole number returns 400. |
+| `children` | number | — | Number of children travelling, 0 or more. The default is 0. |
+| `children_ages` | string | — | Ages of the children, comma-separated, one age per child, each 17 or less. When children is set and this is empty, every child is counted as 8. |
+| `stars` | string | — | Keep only the hotels of the page whose star count is exactly this value, from 1 to 5. Empty keeps every hotel of the page. |
+| `currency` | string | — | Three-letter code used as the currency label when a card shows a price with a bare $ and no code. It is not added to the URL and never converts a price. |
+| `sort_by` | string | — | price sorts the page by price, cheapest first; review_score, score or rating sort it by guest rating, best first. Any other value keeps the order of the page. |
+| `max_results` | number | — | Keep only the first N hotels of the page, after any filter and sort. Empty returns the full page of up to 21 hotels; a value that is not a number is ignored. |
+| `page` | number | — | Page number to read, 1 or more. One page holds up to 21 hotels. The default is 1. |
+| `language` | string | — | Locale used to resolve a place name, such as es-AR, es-MX, pt-BR or en-US; the aliases es, en, pt and ar are accepted, and an unknown value returns 400. It does not change a page given as a URL. |
+| `country` | string | — | Two-letter market code that selects the Despegar site a place name is resolved on: ar despegar.com.ar, br decolar.com, cl despegar.cl, co despegar.com.co, mx despegar.com.mx, pe despegar.com.pe, uy despegar.com.uy, us de… |
+| `return_page_source` | boolean | — | true returns the raw HTML of the rendered results page as {"result": html} instead of the JSON. The default is false. |
 
 ### Python example
 
@@ -555,7 +562,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/despegar/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "Buenos Aires",
+        "query": "Mendoza",
     },
     timeout=120,
 )
@@ -569,36 +576,13 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 
 ```typescript
 type DespegarHotelSearch = {
-  id?: string;
-  url?: string;
-  name?: string;
-  stars?: number;
-  taxes?: number;
-  rating?: number;
-  address?: {
-    city?: string;
-    full?: string;
-    country?: string;
-    neighborhood?: string;
-  };
-  currency?: string;
-  location?: {
-    lat?: number;
-    lng?: number;
-    distance_to_center?: string;
-  };
-  amenities?: string[];
-  thumbnail?: string;
-  total_price?: number;
-  rating_label?: string;
-  reviews_count?: number;
-  price_per_night?: number;
-  free_cancellation?: boolean;
-  breakfast_included?: boolean;
-}[];
+  results?: Record<string, unknown>[];
+  pagination?: Record<string, unknown>;
+  destination?: Record<string, unknown>;
+};
 
 const params = new URLSearchParams({
-  "query": "Buenos Aires",
+  "query": "Mendoza",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/despegar/search?${params}`, {
@@ -619,54 +603,31 @@ POST https://api.piloterr.com/v2/despegar/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "Buenos Aires"}
+{"query": "Mendoza"}
 ```
 </details>
 
 ### Output example
 
-Example response from the API reference, abridged — real values depend on the page you scrape.
+Response shape with placeholder values — field names follow the API reference.
 
 ```json
-[
-  {
-    "id": "hotel-bsas-22741",
-    "url": "https://www.despegar.com/hoteles/argentina/buenos-aires/alvear-palace-hotel/hotel/22741?adults=2&rooms=1&checkin=2026-08-10&checkout=2026…",
-    "name": "Alvear Palace Hotel",
-    "stars": 5,
-    "taxes": 110520,
-    "rating": 9.3,
-    "address": {
-      "city": "Buenos Aires",
-      "full": "Av. Alvear 1891, Recoleta, Buenos Aires, Argentina",
-      "country": "Argentina",
-      "neighborhood": "Recoleta"
-    },
-    "currency": "ARS",
-    "location": {
-      "lat": -34.5874,
-      "lng": -58.3932,
-      "distance_to_center": "2.1 km del centro"
-    },
-    "amenities": [
-      "Wi-Fi gratis",
-      "Restaurante"
-    ],
-    "thumbnail": "https://photos.despegar.com/hotels/22741/main.jpg",
-    "total_price": 921000,
-    "rating_label": "Excelente",
-    "reviews_count": 1874,
-    "price_per_night": 184200,
-    "free_cancellation": false,
-    "breakfast_included": true
-  }
-]
+{
+  "results": [
+    {}
+  ],
+  "pagination": {},
+  "destination": {}
+}
 ```
 
 ### Response fields
 
 | Field | Type | Description |
 |---|---|---|
+| `results` | object[] | Hotels of the page, at most 21 entries. Each entry has name, url, hotel_id, address, stars, review_score, review_count, image, price, price_display and currency |
+| `pagination` | object | Paging of the listing: page, per_page, total_results and total_pages (both stay null) and next, the URL of the next page or null on a short page. |
+| `destination` | object | Place resolved from a name query, with dest_id, dest_type and label. Present only when query is a place name. |
 
 ## Code examples in other languages
 
@@ -695,7 +656,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Despegar plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Despegar plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=despegar-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -711,11 +672,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/despegar/ad` **300**, `/v2/despegar/flight/search` **200**, `/v2/despegar/hotel/rooms` **300**, `/v2/despegar/location/search` **100**, `/v2/despegar/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/despegar/ad` **300**, `/v2/despegar/flight/search` **200**, `/v2/despegar/hotel/rooms` **300**, `/v2/despegar/location/search` **100**, `/v2/despegar/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=despegar-scraper) for plans.
 
 ### What data does the Despegar API return?
 
-Each endpoint returns structured JSON: **Despegar Hotel Ad** — `url`, `name`, `address`, `hotel_id`, `review_count`, `review_score`; **Despegar Flight Search** — `results[]`, `results[].url`, `results[].price`, `results[].route`, `results[].airline`, `results[].currency`; **Despegar Room Offers** — `body`, `body.rooms[]`, `body.status`, `body.check_in`, `body.currency`, `body.hotel_id`; **Despegar Location Search** — `results[]`, `results[].iata`, `results[].label`, `results[].country`, `results[].dest_id`, `results[].latitude`.
+Each endpoint returns structured JSON: **Despegar Hotel Ad** — `url`, `name`, `address`, `hotel_id`, `review_count`, `review_score`; **Despegar Flight Search** — `results[]`, `results[].url`, `results[].price`, `results[].airline`, `results[].currency`, `results[].price_display`; **Despegar Room Offers** — `rooms[]`, `rooms[].offers[]`, `rooms[].room_id`, `rooms[].room_name`, `status`, `check_in`; **Despegar Location Search** — `results[]`, `results[].iata`, `results[].label`, `results[].country`, `results[].dest_id`, `results[].latitude`.
 
 ### How do I paginate Despegar results?
 
@@ -762,20 +723,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=despegar-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=despegar-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=despegar-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=despegar-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Despegar is a trademark of its respective owner. This repository is not affiliated with or endorsed by Despegar. Examples are released under the MIT license.</sub>

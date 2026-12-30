@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/despegar/hotel/rooms")
-uri.query = URI.encode_www_form('query' => 'https://www.despegar.com.ar/accommodations/detail/1612020/2026-12-15/2026-12-16/2')
+uri.query = URI.encode_www_form('query' => 'https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-16/2')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

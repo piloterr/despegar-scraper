@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.despegar.com.ar/accommodations/detail/4677991/2026-12-01/2026-12-02/2");
+    "query=" + Uri.EscapeDataString("https://www.despegar.com.ar/accommodations/detail/4677991/2027-01-15/2027-01-18/2");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/despegar/ad?" + query);
 var body = await response.Content.ReadAsStringAsync();
